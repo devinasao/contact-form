@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact-Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="main">
+        <div class="card" role="region" aria-label="Contact form">
+            <h1>Contact Form</h1>
+            <p class="subtitle">Send us a message we will get back to you shortly</p>
+
+            <form id="contactForm" action="#" method="post" novalidate>
+                <!-- Name Field -->
+                <div class="row">
+                    <div class="col">
+                        <label class="field-label">First Name <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" id="firstName" name="firstName" placeholder="First name" required>
+                        <span id="err-firstName" class="hidden"></span>
+                    </div>
+                    <div class="col">
+                        <label class="field-label">Last Name <span class="req" aria-hidden="true">*</span></label>
+                        <input type="text" id="lastName" name="lastName" placeholder="Last name" required>
+                        <span id="err-lastName" class="hidden"></span>
+                    </div>
+
+                    <div class="spacer"></div>
+                </div>
+
+                <!-- Email Field -->
+                    <div class="email-field">
+                        <label class="field-label">Email Address <span class="req" aria-hidden="true">*</span></label>
+                        <input type="email" id="email" name="email" required>
+                        <span id="err-email" class="hidden"></span>
+                    </div>
+
+                    <div class="spacer"></div>
+
+                    <!-- Query Type Field -->
+                    <div>
+                        <label class="field-label">Query Type <span class="req" aria-hidden="true">*</span></label>
+                        <div id="queryGroup" class="query-row" role="radiogroup" aria-label="Query Type">
+                            <label class="pill" for="q-general">
+                                <input type="radio" id="q-general" name="queryType" value="general" required>
+                                <span class="dot" aria-hidden="true"></span>
+                                <span class="pill-text">General Enquiry</span>
+                            </label>
+
+                            <label class="pill" for="q-support">
+                                <input type="radio" id="q-support" name="queryType" value="support" required>
+                                <span class="dot" aria-hidden="true"></span>
+                                <span class="pill-text">Support Request</span>
+                            </label>
+                        </div>
+                        <span id="err-queryType" class="hidden"></span>
+                    </div>
+
+                    <div class="spacer"></div>
+
+                    <!-- Message Field -->
+                    <div>
+                        <label class="field-label">Message <span class="req" aria-hidden="true">*</span></label>
+                        <textarea id="message" name="message" rows="5" placeholder="Type your message here..." required></textarea>
+                        <span id="err-message" class="hidden"></span>
+                    </div>
+
+                    <div class="spacer"></div>
+
+                    <!-- Consent Field -->
+                    <div class="consent">
+                        <input type="checkbox" id="consent" name="consent" required>
+                        <label for="consent">I agree to the processing of my personal data in accordance with
+                            the
+                            <a href="#" target="_blank" rel="noopener">privacy policy</a>.<span class="req"
+                                aria-hidden="true">*</span></label>
+                        <span id="err-consent" class="hidden"></span>
+
+                      <div class="S-button">
+                          <button class="submit" type="submit">Submit</button>
+                      </div>
+                    </div>
+            </form>
+            <div id="success" class="hidden"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

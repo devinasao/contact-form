@@ -1,0 +1,242 @@
+ :root{
+    --bg: #e0f8ea;          /* page background mint */
+    --card: #ffffff;
+    --muted: #6b7a74;
+    --accent: #0b6b50;      /* button/active green */
+    --border: #d7e0db;
+    --input-bg: #fff;
+    --radius-lg: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 6px 18px rgba(11,107,80,0.06);
+    --gap: 16px;
+    --maxw: 680px;
+  }
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    margin: 0;
+    color: #0f2c27;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0px 20px;
+}
+
+.card {
+    width: 100%;
+    max-width: var(maxw);
+    background: var(--card);
+    border-radius: 14px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    box-sizing: border-box;
+}
+
+h1 {
+    font-size: 30px;
+    margin: 0 0 18px 0;
+    color: #12342b;
+}
+
+p.subtitle {
+    margin: 0 0 22px 0;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+form {
+    width: 100%;
+}
+
+.row {
+    display: flex;
+    gap: var(--gap);
+    width: 100%;
+}
+
+.col {
+    flex: 1 1 0;
+}
+
+label.field-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+    box-sizing: border-box;
+    background: var(--input-bg);
+    color: #0f2c27;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus {
+    outline: 3px solid rgba(11, 107, 80, 0.08);
+    border-color: rgba(11, 107, 80, 0.25);
+}
+
+.email-field{
+  padding: 10px 0px;
+}
+
+.spacer {
+    height: 14px;
+}
+
+/*query type*/
+.query-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+/* each pill is a label with hidden ratio inside */
+.pill {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fff;
+    transition: background all 0.12s ease;
+    box-sizing: border-box;
+}
+
+.pill .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid #cfd9d3;
+    display: inline-block;
+    flex: 0 0 14px;
+    position: relative;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+  /* inner selected dot */
+  .pill .dot::after {
+    content: "";
+    position:absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background .12s ease;
+  }
+
+   /* hide the real radio but keep it keyboard-focusable */
+  .pill input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+  }
+
+  /* when the radio is checked, style the pill (using ~ or + depending on structure) */
+  .pill input[type="radio"]:checked + .dot {
+    border-color: var(--accent);
+    background: #fff;
+  }
+  .pill input[type="radio"]:checked + .dot::after {
+    background: var(--accent);
+  }
+
+  .pill input[type="radio"]:checked ~ .pill-text {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .pill .pill-text {
+    font-size: 14px;
+    color: #12342b;
+  }
+
+  /* textarea size */
+  textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+
+  
+  /* consent field */
+  .consent {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+    margin-bottom: 18px;
+  }
+
+  .consent input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+  }
+
+  /* submit button */
+  .submit {
+    display:block;
+    width:100%;
+    padding: 12px 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    border: 0;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 14px;
+  }
+
+  .S-button{
+    padding: 20px 0px;
+  }
+  .submit:active { transform: translateY(1px); }
+
+  * small helper for required star */
+  .req { color: var(--accent); margin-left:6px; font-weight:700; font-size:12px; }
+  /* validation styles */
+  .hidden { display: none; }
+  .error-border { border-color: #d93025 !important; }
+  .radio-error .pill { border-color: #d93025; }
+
+  /* success banner */
+  /* #success {
+    margin-top: 20px;
+    padding: 12px 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: 600; */
+  
+  /* responsive adjustments */
+  @media (max-width:640px){
+    .row { flex-direction: column; }
+    .pill { min-width: 100%; justify-content:flex-start; }
+    .query-row { flex-direction: column; gap:10px; }
+    .card { padding: 20px; }
+    .main { padding: 20px 10px; }
+  }
